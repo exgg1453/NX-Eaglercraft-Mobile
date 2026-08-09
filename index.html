@@ -273,33 +273,296 @@ button._eaglercraftX_mobile_launch_client {
 	line-height: 1.6;
 }
 
-#nx_hud {
+#nx_gear {
 	position: fixed;
 	top: calc(env(safe-area-inset-top) + 4px);
 	left: 50%;
 	transform: translateX(-50%);
-	z-index: 2147483000;
-	display: flex;
-	gap: 6px;
-	align-items: center;
-	opacity: 0.16;
+	z-index: 2147482000;
+	font-size: 17px;
+	line-height: 1;
+	color: #ffffff;
+	background: rgba(0, 0, 0, 0.5);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 8px;
+	padding: 7px 10px;
+	opacity: 0.18;
 	transition: opacity 180ms linear;
 	touch-action: manipulation;
 }
 
-#nx_hud.nx_hud_active {
+#nx_gear.nx_visible {
 	opacity: 1;
 }
 
-#nx_hud button {
-	font-size: 15px;
-	line-height: 1;
+#nx_controls {
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	right: 0px;
+	bottom: 0px;
+	z-index: 2147481000;
+	pointer-events: none;
+	touch-action: none;
+}
+
+#nx_controls.nx_edit_mode {
+	background: rgba(20, 60, 120, 0.16);
+	pointer-events: auto;
+}
+
+.nx_control {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	pointer-events: auto;
+	touch-action: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
 	color: #ffffff;
-	background: rgba(0, 0, 0, 0.55);
+	font-weight: 700;
+	background: rgba(255, 255, 255, 0.14);
+	border: 2px solid rgba(255, 255, 255, 0.45);
+	box-sizing: border-box;
+	-webkit-user-select: none;
+	user-select: none;
+	overflow: hidden;
+	line-height: 1.1;
+	text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.nx_control.nx_round {
+	border-radius: 50%;
+}
+
+.nx_control.nx_square {
+	border-radius: 12px;
+}
+
+.nx_control.nx_pressed {
+	background: rgba(120, 220, 140, 0.42);
+	border-color: rgba(180, 255, 200, 0.9);
+}
+
+.nx_control.nx_locked {
+	background: rgba(255, 190, 80, 0.42);
+	border-color: rgba(255, 220, 150, 0.9);
+}
+
+#nx_controls.nx_edit_mode .nx_control {
+	border-style: dashed;
+	border-color: #7ec8ff;
+}
+
+.nx_stick_base {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	pointer-events: auto;
+	touch-action: none;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.10);
+	border: 2px solid rgba(255, 255, 255, 0.38);
+	box-sizing: border-box;
+}
+
+.nx_stick_knob {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.34);
+	border: 2px solid rgba(255, 255, 255, 0.6);
+	box-sizing: border-box;
+	pointer-events: none;
+}
+
+#nx_edit_bar {
+	position: fixed;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: calc(env(safe-area-inset-bottom) + 10px);
+	z-index: 2147482100;
+	display: none;
+	gap: 8px;
+	background: rgba(12, 12, 12, 0.92);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 12px;
+	padding: 9px 10px;
+}
+
+#nx_edit_bar.nx_visible {
+	display: flex;
+}
+
+#nx_edit_bar button {
+	font-size: 13px;
+	font-weight: 600;
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.12);
 	border: 1px solid rgba(255, 255, 255, 0.22);
-	border-radius: 8px;
-	padding: 7px 9px;
+	border-radius: 9px;
+	padding: 10px 12px;
 	touch-action: manipulation;
+}
+
+#nx_edit_bar button.nx_primary {
+	background: #3cab52;
+	border-color: #4bc063;
+}
+
+.nx_modal {
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	right: 0px;
+	bottom: 0px;
+	z-index: 2147483000;
+	background: rgba(0, 0, 0, 0.72);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 14px;
+	box-sizing: border-box;
+}
+
+.nx_modal.nx_visible {
+	display: flex;
+}
+
+.nx_sheet {
+	width: 100%;
+	max-width: 460px;
+	max-height: 88vh;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: #151515;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 14px;
+	padding: 16px;
+	box-sizing: border-box;
+	color: #e8e8e8;
+	font-size: 14px;
+}
+
+.nx_sheet h2 {
+	margin: 0px 0px 14px 0px;
+	font-size: 19px;
+	font-weight: 800;
+}
+
+.nx_sheet h3 {
+	margin: 18px 0px 8px 0px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #8fd3a0;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+}
+
+.nx_row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 11px 12px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 10px;
+	margin-bottom: 8px;
+}
+
+.nx_row span {
+	flex: 1 1 auto;
+}
+
+.nx_row input[type="range"] {
+	flex: 1 1 auto;
+	accent-color: #4bc063;
+	min-width: 120px;
+}
+
+.nx_row input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+	accent-color: #4bc063;
+	flex: 0 0 auto;
+}
+
+.nx_row input[type="text"] {
+	flex: 1 1 auto;
+	min-width: 0px;
+	background: rgba(0, 0, 0, 0.45);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 8px;
+	color: #ffffff;
+	font-size: 14px;
+	padding: 9px 10px;
+}
+
+.nx_row select {
+	flex: 1 1 auto;
+	min-width: 0px;
+	background: rgba(0, 0, 0, 0.45);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 8px;
+	color: #ffffff;
+	font-size: 14px;
+	padding: 9px 8px;
+}
+
+.nx_button {
+	width: 100%;
+	font-size: 15px;
+	font-weight: 700;
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.09);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 10px;
+	padding: 13px 10px;
+	margin-bottom: 8px;
+	touch-action: manipulation;
+}
+
+.nx_button.nx_green {
+	background: linear-gradient(180deg, #4bc063 0%, #2f8c43 100%);
+	border-color: #4bc063;
+}
+
+.nx_button.nx_red {
+	background: rgba(190, 52, 52, 0.5);
+	border-color: rgba(255, 110, 110, 0.6);
+}
+
+.nx_grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+	gap: 7px;
+	margin-bottom: 8px;
+}
+
+.nx_grid button {
+	font-size: 12px;
+	font-weight: 600;
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.07);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 9px;
+	padding: 11px 4px;
+	touch-action: manipulation;
+}
+
+.nx_grid button.nx_selected {
+	background: rgba(75, 192, 99, 0.35);
+	border-color: #4bc063;
+}
+
+.nx_hint {
+	font-size: 12px;
+	line-height: 1.55;
+	color: #9a9a9a;
+	margin: 4px 0px 10px 0px;
 }
 
 #nx_rotate {
@@ -318,7 +581,7 @@ button._eaglercraftX_mobile_launch_client {
 	line-height: 1.6;
 	padding: 30px;
 	box-sizing: border-box;
-	z-index: 2147483001;
+	z-index: 2147480500;
 }
 
 #nx_error {
@@ -338,7 +601,7 @@ button._eaglercraftX_mobile_launch_client {
 	max-height: 34vh;
 	overflow-y: auto;
 	display: none;
-	z-index: 2147483002;
+	z-index: 2147483100;
 }
 
 #nx_error button {
@@ -422,15 +685,874 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		window.eaglercraftXOpts.assetsURI = externalPayloadURL;
 	}
 
+	var storageKey = "nx_mobile_controls_v1";
 	var wakeLockSentinel = null;
 	var orientationLockRequested = false;
 	var launcherElement = null;
 	var rotateElement = null;
 	var errorElement = null;
 	var errorTextElement = null;
-	var hudElement = null;
-	var hudFadeTimeout = -1;
+	var gearElement = null;
+	var controlsLayer = null;
+	var editBarElement = null;
+	var settingsModal = null;
+	var editorModal = null;
 	var gameStarted = false;
+	var overlayReady = false;
+	var editMode = false;
+	var editingControlId = null;
+	var reportedErrorCount = 0;
+	var gearFadeTimeout = -1;
+
+	var keyPresets = [
+		{ name: "İleri", type: "key", code: "KeyW", key: "w", keyCode: 87, label: "W" },
+		{ name: "Geri", type: "key", code: "KeyS", key: "s", keyCode: 83, label: "S" },
+		{ name: "Sol", type: "key", code: "KeyA", key: "a", keyCode: 65, label: "A" },
+		{ name: "Sağ", type: "key", code: "KeyD", key: "d", keyCode: 68, label: "D" },
+		{ name: "Zıpla", type: "key", code: "Space", key: " ", keyCode: 32, label: "ZIPLA" },
+		{ name: "Sinsi", type: "key", code: "ShiftLeft", key: "Shift", keyCode: 16, label: "SNEAK" },
+		{ name: "Koş", type: "key", code: "ControlLeft", key: "Control", keyCode: 17, label: "KOŞ" },
+		{ name: "Envanter", type: "key", code: "KeyE", key: "e", keyCode: 69, label: "E" },
+		{ name: "Eşya at", type: "key", code: "KeyQ", key: "q", keyCode: 81, label: "Q" },
+		{ name: "Sohbet", type: "key", code: "KeyT", key: "t", keyCode: 84, label: "T" },
+		{ name: "Komut", type: "key", code: "Slash", key: "/", keyCode: 191, label: "/" },
+		{ name: "Menü", type: "key", code: "Escape", key: "Escape", keyCode: 27, label: "ESC" },
+		{ name: "Bakış açısı", type: "key", code: "F5", key: "F5", keyCode: 116, label: "F5" },
+		{ name: "Hata ayıklama", type: "key", code: "F3", key: "F3", keyCode: 114, label: "F3" },
+		{ name: "Oyuncu listesi", type: "key", code: "Tab", key: "Tab", keyCode: 9, label: "TAB" },
+		{ name: "Enter", type: "key", code: "Enter", key: "Enter", keyCode: 13, label: "ENTER" },
+		{ name: "Harita seç 1", type: "key", code: "Digit1", key: "1", keyCode: 49, label: "1" },
+		{ name: "Harita seç 2", type: "key", code: "Digit2", key: "2", keyCode: 50, label: "2" },
+		{ name: "Harita seç 3", type: "key", code: "Digit3", key: "3", keyCode: 51, label: "3" },
+		{ name: "Harita seç 4", type: "key", code: "Digit4", key: "4", keyCode: 52, label: "4" },
+		{ name: "Harita seç 5", type: "key", code: "Digit5", key: "5", keyCode: 53, label: "5" },
+		{ name: "Yukarı ok", type: "key", code: "ArrowUp", key: "ArrowUp", keyCode: 38, label: "▲" },
+		{ name: "Aşağı ok", type: "key", code: "ArrowDown", key: "ArrowDown", keyCode: 40, label: "▼" },
+		{ name: "Sol tık", type: "mouse", button: 0, label: "VUR" },
+		{ name: "Sağ tık", type: "mouse", button: 2, label: "KULLAN" },
+		{ name: "Orta tık", type: "mouse", button: 1, label: "ORTA" },
+		{ name: "Yön çubuğu", type: "stick", label: "YÖN" }
+	];
+
+	var defaultControls = function() {
+		return {
+			enabled: true,
+			scale: 1,
+			opacity: 0.55,
+			vibrate: true,
+			buttons: [
+				{ id: "c1", type: "stick", label: "YÖN", x: 16, y: 70, size: 130, shape: "round", lock: false },
+				{ id: "c2", type: "key", code: "Space", key: " ", keyCode: 32, label: "ZIPLA", x: 87, y: 78, size: 78, shape: "round", lock: false },
+				{ id: "c3", type: "key", code: "ShiftLeft", key: "Shift", keyCode: 16, label: "SNEAK", x: 73, y: 89, size: 62, shape: "round", lock: true },
+				{ id: "c4", type: "key", code: "ControlLeft", key: "Control", keyCode: 17, label: "KOŞ", x: 73, y: 63, size: 62, shape: "round", lock: true },
+				{ id: "c5", type: "key", code: "KeyE", key: "e", keyCode: 69, label: "E", x: 95, y: 46, size: 56, shape: "square", lock: false },
+				{ id: "c6", type: "key", code: "KeyQ", key: "q", keyCode: 81, label: "Q", x: 84, y: 46, size: 50, shape: "square", lock: false },
+				{ id: "c7", type: "key", code: "KeyT", key: "t", keyCode: 84, label: "T", x: 95, y: 13, size: 50, shape: "square", lock: false },
+				{ id: "c8", type: "key", code: "Escape", key: "Escape", keyCode: 27, label: "ESC", x: 6, y: 11, size: 50, shape: "square", lock: false },
+				{ id: "c9", type: "key", code: "F5", key: "F5", keyCode: 116, label: "F5", x: 84, y: 13, size: 50, shape: "square", lock: false }
+			]
+		};
+	};
+
+	var controlsConfig = defaultControls();
+
+	var loadControlsConfig = function() {
+		try {
+			var storedValue = window.localStorage.getItem(storageKey);
+			if (storedValue === null) {
+				return;
+			}
+			var parsedValue = JSON.parse(storedValue);
+			if (parsedValue && Array.isArray(parsedValue.buttons)) {
+				controlsConfig = parsedValue;
+				if (typeof controlsConfig.enabled !== "boolean") {
+					controlsConfig.enabled = true;
+				}
+				if (typeof controlsConfig.scale !== "number") {
+					controlsConfig.scale = 1;
+				}
+				if (typeof controlsConfig.opacity !== "number") {
+					controlsConfig.opacity = 0.55;
+				}
+				if (typeof controlsConfig.vibrate !== "boolean") {
+					controlsConfig.vibrate = true;
+				}
+			}
+		} catch (storageError) {
+			controlsConfig = defaultControls();
+		}
+	};
+
+	var saveControlsConfig = function() {
+		try {
+			window.localStorage.setItem(storageKey, JSON.stringify(controlsConfig));
+		} catch (storageError) {
+			controlsConfig = controlsConfig;
+		}
+	};
+
+	var generateControlId = function() {
+		return "c" + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
+	};
+
+	var findControlById = function(controlId) {
+		for (var index = 0; index < controlsConfig.buttons.length; ++index) {
+			if (controlsConfig.buttons[index].id === controlId) {
+				return controlsConfig.buttons[index];
+			}
+		}
+		return null;
+	};
+
+	var vibrateNow = function(duration) {
+		if (!controlsConfig.vibrate) {
+			return;
+		}
+		if (typeof navigator.vibrate !== "function") {
+			return;
+		}
+		try {
+			navigator.vibrate(duration);
+		} catch (vibrateError) {
+			controlsConfig = controlsConfig;
+		}
+	};
+
+	var getGameCanvas = function() {
+		return document.querySelector("._eaglercraftX_canvas_element");
+	};
+
+	var dispatchKeyboardEvent = function(eventName, controlEntry) {
+		var eventOptions = {
+			code: controlEntry.code,
+			key: controlEntry.key,
+			keyCode: controlEntry.keyCode,
+			which: controlEntry.keyCode,
+			charCode: 0,
+			location: 0,
+			repeat: false,
+			bubbles: true,
+			cancelable: true,
+			composed: true
+		};
+		var keyboardEvent = null;
+		try {
+			keyboardEvent = new KeyboardEvent(eventName, eventOptions);
+		} catch (constructError) {
+			return;
+		}
+		if (keyboardEvent.keyCode !== controlEntry.keyCode) {
+			try {
+				Object.defineProperty(keyboardEvent, "keyCode", { get: function() { return controlEntry.keyCode; } });
+				Object.defineProperty(keyboardEvent, "which", { get: function() { return controlEntry.keyCode; } });
+			} catch (defineError) {
+				keyboardEvent = keyboardEvent;
+			}
+		}
+		window.dispatchEvent(keyboardEvent);
+	};
+
+	var dispatchMouseButtonEvent = function(eventName, buttonIndex) {
+		var gameCanvas = getGameCanvas();
+		if (gameCanvas === null) {
+			return;
+		}
+		var canvasBounds = gameCanvas.getBoundingClientRect();
+		var pressedMask = 0;
+		if (eventName === "mousedown") {
+			pressedMask = buttonIndex === 0 ? 1 : (buttonIndex === 2 ? 2 : 4);
+		}
+		var mouseEvent = new MouseEvent(eventName, {
+			clientX: canvasBounds.left + canvasBounds.width * 0.5,
+			clientY: canvasBounds.top + canvasBounds.height * 0.5,
+			button: buttonIndex,
+			buttons: pressedMask,
+			bubbles: true,
+			cancelable: true,
+			composed: true
+		});
+		gameCanvas.dispatchEvent(mouseEvent);
+	};
+
+	var pressControl = function(controlEntry) {
+		if (controlEntry.type === "mouse") {
+			dispatchMouseButtonEvent("mousedown", controlEntry.button);
+		} else {
+			dispatchKeyboardEvent("keydown", controlEntry);
+		}
+	};
+
+	var releaseControl = function(controlEntry) {
+		if (controlEntry.type === "mouse") {
+			dispatchMouseButtonEvent("mouseup", controlEntry.button);
+		} else {
+			dispatchKeyboardEvent("keyup", controlEntry);
+		}
+	};
+
+	var stickDirections = {
+		up: { type: "key", code: "KeyW", key: "w", keyCode: 87 },
+		down: { type: "key", code: "KeyS", key: "s", keyCode: 83 },
+		left: { type: "key", code: "KeyA", key: "a", keyCode: 65 },
+		right: { type: "key", code: "KeyD", key: "d", keyCode: 68 }
+	};
+
+	var applyOverlayStyles = function() {
+		if (controlsLayer === null) {
+			return;
+		}
+		controlsLayer.style.display = controlsConfig.enabled ? "block" : "none";
+		var childNodes = controlsLayer.childNodes;
+		for (var index = 0; index < childNodes.length; ++index) {
+			var childNode = childNodes[index];
+			if (childNode.nodeType === 1) {
+				childNode.style.opacity = "" + controlsConfig.opacity;
+			}
+		}
+	};
+
+	var buildStickControl = function(controlEntry) {
+		var baseSize = Math.round(controlEntry.size * controlsConfig.scale);
+		var stickElement = document.createElement("div");
+		stickElement.className = "nx_stick_base";
+		stickElement.setAttribute("data-control-id", controlEntry.id);
+		stickElement.style.left = controlEntry.x + "%";
+		stickElement.style.top = controlEntry.y + "%";
+		stickElement.style.width = baseSize + "px";
+		stickElement.style.height = baseSize + "px";
+		stickElement.style.opacity = "" + controlsConfig.opacity;
+
+		var knobElement = document.createElement("div");
+		knobElement.className = "nx_stick_knob";
+		knobElement.style.width = Math.round(baseSize * 0.42) + "px";
+		knobElement.style.height = Math.round(baseSize * 0.42) + "px";
+		stickElement.appendChild(knobElement);
+
+		var activePointerId = -1;
+		var heldDirections = {};
+
+		var releaseAllDirections = function() {
+			for (var directionName in heldDirections) {
+				if (heldDirections[directionName]) {
+					releaseControl(stickDirections[directionName]);
+					heldDirections[directionName] = false;
+				}
+			}
+		};
+
+		var updateStick = function(pointerEvent) {
+			var stickBounds = stickElement.getBoundingClientRect();
+			var centerX = stickBounds.left + stickBounds.width * 0.5;
+			var centerY = stickBounds.top + stickBounds.height * 0.5;
+			var deltaX = pointerEvent.clientX - centerX;
+			var deltaY = pointerEvent.clientY - centerY;
+			var radius = stickBounds.width * 0.5;
+			var distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+			var clampedDistance = Math.min(distance, radius);
+			var angle = Math.atan2(deltaY, deltaX);
+			var knobX = Math.cos(angle) * clampedDistance;
+			var knobY = Math.sin(angle) * clampedDistance;
+			knobElement.style.transform = "translate(calc(-50% + " + knobX + "px), calc(-50% + " + knobY + "px))";
+			var threshold = radius * 0.32;
+			var wantDirections = {
+				up: deltaY < -threshold,
+				down: deltaY > threshold,
+				left: deltaX < -threshold,
+				right: deltaX > threshold
+			};
+			for (var directionName in wantDirections) {
+				var wanted = wantDirections[directionName];
+				var held = heldDirections[directionName] === true;
+				if (wanted && !held) {
+					pressControl(stickDirections[directionName]);
+					heldDirections[directionName] = true;
+				} else if (!wanted && held) {
+					releaseControl(stickDirections[directionName]);
+					heldDirections[directionName] = false;
+				}
+			}
+		};
+
+		stickElement.addEventListener("pointerdown", function(pointerEvent) {
+			pointerEvent.preventDefault();
+			pointerEvent.stopPropagation();
+			if (editMode) {
+				beginDragging(stickElement, controlEntry, pointerEvent);
+				return;
+			}
+			activePointerId = pointerEvent.pointerId;
+			stickElement.setPointerCapture(pointerEvent.pointerId);
+			vibrateNow(12);
+			updateStick(pointerEvent);
+		});
+
+		stickElement.addEventListener("pointermove", function(pointerEvent) {
+			if (editMode || activePointerId !== pointerEvent.pointerId) {
+				return;
+			}
+			pointerEvent.preventDefault();
+			updateStick(pointerEvent);
+		});
+
+		var endStick = function(pointerEvent) {
+			if (activePointerId !== pointerEvent.pointerId) {
+				return;
+			}
+			activePointerId = -1;
+			knobElement.style.transform = "translate(-50%, -50%)";
+			releaseAllDirections();
+		};
+
+		stickElement.addEventListener("pointerup", endStick);
+		stickElement.addEventListener("pointercancel", endStick);
+		stickElement.addEventListener("lostpointercapture", endStick);
+		return stickElement;
+	};
+
+	var buildButtonControl = function(controlEntry) {
+		var buttonSize = Math.round(controlEntry.size * controlsConfig.scale);
+		var buttonElement = document.createElement("div");
+		buttonElement.className = "nx_control " + (controlEntry.shape === "square" ? "nx_square" : "nx_round");
+		buttonElement.setAttribute("data-control-id", controlEntry.id);
+		buttonElement.style.left = controlEntry.x + "%";
+		buttonElement.style.top = controlEntry.y + "%";
+		buttonElement.style.width = buttonSize + "px";
+		buttonElement.style.height = buttonSize + "px";
+		buttonElement.style.fontSize = Math.max(10, Math.round(buttonSize * 0.26)) + "px";
+		buttonElement.style.opacity = "" + controlsConfig.opacity;
+		buttonElement.textContent = controlEntry.label;
+
+		var activePointerId = -1;
+		var lockedDown = false;
+
+		buttonElement.addEventListener("pointerdown", function(pointerEvent) {
+			pointerEvent.preventDefault();
+			pointerEvent.stopPropagation();
+			if (editMode) {
+				beginDragging(buttonElement, controlEntry, pointerEvent);
+				return;
+			}
+			activePointerId = pointerEvent.pointerId;
+			buttonElement.setPointerCapture(pointerEvent.pointerId);
+			vibrateNow(14);
+			if (controlEntry.lock) {
+				if (lockedDown) {
+					lockedDown = false;
+					releaseControl(controlEntry);
+					buttonElement.classList.remove("nx_locked");
+				} else {
+					lockedDown = true;
+					pressControl(controlEntry);
+					buttonElement.classList.add("nx_locked");
+				}
+				return;
+			}
+			buttonElement.classList.add("nx_pressed");
+			pressControl(controlEntry);
+		});
+
+		var endButton = function(pointerEvent) {
+			if (activePointerId !== pointerEvent.pointerId) {
+				return;
+			}
+			activePointerId = -1;
+			if (controlEntry.lock) {
+				return;
+			}
+			buttonElement.classList.remove("nx_pressed");
+			releaseControl(controlEntry);
+		};
+
+		buttonElement.addEventListener("pointerup", endButton);
+		buttonElement.addEventListener("pointercancel", endButton);
+		buttonElement.addEventListener("lostpointercapture", endButton);
+		return buttonElement;
+	};
+
+	var dragContext = null;
+
+	var beginDragging = function(targetElement, controlEntry, pointerEvent) {
+		targetElement.setPointerCapture(pointerEvent.pointerId);
+		dragContext = {
+			element: targetElement,
+			control: controlEntry,
+			pointerId: pointerEvent.pointerId,
+			startX: pointerEvent.clientX,
+			startY: pointerEvent.clientY,
+			moved: false
+		};
+	};
+
+	var handleEditPointerMove = function(pointerEvent) {
+		if (dragContext === null || dragContext.pointerId !== pointerEvent.pointerId) {
+			return;
+		}
+		var deltaX = Math.abs(pointerEvent.clientX - dragContext.startX);
+		var deltaY = Math.abs(pointerEvent.clientY - dragContext.startY);
+		if (deltaX > 6 || deltaY > 6) {
+			dragContext.moved = true;
+		}
+		var percentX = (pointerEvent.clientX / window.innerWidth) * 100;
+		var percentY = (pointerEvent.clientY / window.innerHeight) * 100;
+		percentX = Math.max(2, Math.min(98, percentX));
+		percentY = Math.max(2, Math.min(98, percentY));
+		dragContext.control.x = Math.round(percentX * 10) / 10;
+		dragContext.control.y = Math.round(percentY * 10) / 10;
+		dragContext.element.style.left = dragContext.control.x + "%";
+		dragContext.element.style.top = dragContext.control.y + "%";
+	};
+
+	var handleEditPointerUp = function(pointerEvent) {
+		if (dragContext === null || dragContext.pointerId !== pointerEvent.pointerId) {
+			return;
+		}
+		var wasMoved = dragContext.moved;
+		var controlEntry = dragContext.control;
+		dragContext = null;
+		if (wasMoved) {
+			saveControlsConfig();
+		} else {
+			openControlEditor(controlEntry.id);
+		}
+	};
+
+	var renderControls = function() {
+		if (controlsLayer === null) {
+			return;
+		}
+		while (controlsLayer.firstChild !== null) {
+			controlsLayer.removeChild(controlsLayer.firstChild);
+		}
+		for (var index = 0; index < controlsConfig.buttons.length; ++index) {
+			var controlEntry = controlsConfig.buttons[index];
+			var controlElement = controlEntry.type === "stick" ? buildStickControl(controlEntry) : buildButtonControl(controlEntry);
+			controlsLayer.appendChild(controlElement);
+		}
+		applyOverlayStyles();
+	};
+
+	var setEditMode = function(enabled) {
+		editMode = enabled;
+		if (enabled) {
+			controlsLayer.classList.add("nx_edit_mode");
+			editBarElement.classList.add("nx_visible");
+			controlsConfig.enabled = true;
+			controlsLayer.style.display = "block";
+		} else {
+			controlsLayer.classList.remove("nx_edit_mode");
+			editBarElement.classList.remove("nx_visible");
+			saveControlsConfig();
+		}
+		renderControls();
+	};
+
+	var closeModal = function(modalElement) {
+		modalElement.classList.remove("nx_visible");
+	};
+
+	var buildRow = function(labelText, inputElement) {
+		var rowElement = document.createElement("div");
+		rowElement.className = "nx_row";
+		var labelElement = document.createElement("span");
+		labelElement.textContent = labelText;
+		rowElement.appendChild(labelElement);
+		rowElement.appendChild(inputElement);
+		return rowElement;
+	};
+
+	var openControlEditor = function(controlId) {
+		editingControlId = controlId;
+		var controlEntry = findControlById(controlId);
+		if (controlEntry === null) {
+			return;
+		}
+		var sheetElement = editorModal.firstChild;
+		while (sheetElement.firstChild !== null) {
+			sheetElement.removeChild(sheetElement.firstChild);
+		}
+
+		var titleElement = document.createElement("h2");
+		titleElement.textContent = "Tuşu düzenle";
+		sheetElement.appendChild(titleElement);
+
+		var labelInput = document.createElement("input");
+		labelInput.type = "text";
+		labelInput.value = controlEntry.label;
+		labelInput.maxLength = 8;
+		sheetElement.appendChild(buildRow("Yazı", labelInput));
+
+		var sizeInput = document.createElement("input");
+		sizeInput.type = "range";
+		sizeInput.min = "36";
+		sizeInput.max = "180";
+		sizeInput.step = "2";
+		sizeInput.value = "" + controlEntry.size;
+		sheetElement.appendChild(buildRow("Boyut", sizeInput));
+
+		var shapeSelect = document.createElement("select");
+		var shapeOptions = [["round", "Yuvarlak"], ["square", "Kare"]];
+		for (var shapeIndex = 0; shapeIndex < shapeOptions.length; ++shapeIndex) {
+			var shapeOption = document.createElement("option");
+			shapeOption.value = shapeOptions[shapeIndex][0];
+			shapeOption.textContent = shapeOptions[shapeIndex][1];
+			if (controlEntry.shape === shapeOptions[shapeIndex][0]) {
+				shapeOption.selected = true;
+			}
+			shapeSelect.appendChild(shapeOption);
+		}
+		if (controlEntry.type !== "stick") {
+			sheetElement.appendChild(buildRow("Şekil", shapeSelect));
+		}
+
+		var lockInput = document.createElement("input");
+		lockInput.type = "checkbox";
+		lockInput.checked = controlEntry.lock === true;
+		if (controlEntry.type !== "stick") {
+			sheetElement.appendChild(buildRow("Basılı kalsın (kilit)", lockInput));
+		}
+
+		if (controlEntry.type !== "stick") {
+			var keyTitle = document.createElement("h3");
+			keyTitle.textContent = "Atanan tuş";
+			sheetElement.appendChild(keyTitle);
+
+			var keyHint = document.createElement("div");
+			keyHint.className = "nx_hint";
+			keyHint.textContent = "Şu an: " + describeControl(controlEntry);
+			sheetElement.appendChild(keyHint);
+
+			var presetGrid = document.createElement("div");
+			presetGrid.className = "nx_grid";
+			for (var presetIndex = 0; presetIndex < keyPresets.length; ++presetIndex) {
+				if (keyPresets[presetIndex].type === "stick") {
+					continue;
+				}
+				presetGrid.appendChild(buildPresetButton(keyPresets[presetIndex], controlEntry, keyHint, labelInput));
+			}
+			sheetElement.appendChild(presetGrid);
+
+			var captureButton = document.createElement("button");
+			captureButton.className = "nx_button";
+			captureButton.textContent = "Fiziksel klavyeden tuş yakala";
+			captureButton.addEventListener("click", function() {
+				captureButton.textContent = "Bir tuşa bas...";
+				var captureHandler = function(keyEvent) {
+					keyEvent.preventDefault();
+					keyEvent.stopPropagation();
+					window.removeEventListener("keydown", captureHandler, true);
+					controlEntry.type = "key";
+					controlEntry.code = keyEvent.code;
+					controlEntry.key = keyEvent.key;
+					controlEntry.keyCode = keyEvent.keyCode;
+					if (labelInput.value.length === 0) {
+						labelInput.value = keyEvent.key.toUpperCase().substring(0, 8);
+					}
+					keyHint.textContent = "Şu an: " + describeControl(controlEntry);
+					captureButton.textContent = "Fiziksel klavyeden tuş yakala";
+				};
+				window.addEventListener("keydown", captureHandler, true);
+			});
+			sheetElement.appendChild(captureButton);
+		}
+
+		var saveButton = document.createElement("button");
+		saveButton.className = "nx_button nx_green";
+		saveButton.textContent = "Kaydet";
+		saveButton.addEventListener("click", function() {
+			controlEntry.label = labelInput.value.length > 0 ? labelInput.value : controlEntry.label;
+			controlEntry.size = parseInt(sizeInput.value, 10);
+			controlEntry.shape = shapeSelect.value;
+			controlEntry.lock = lockInput.checked;
+			saveControlsConfig();
+			renderControls();
+			closeModal(editorModal);
+		});
+		sheetElement.appendChild(saveButton);
+
+		var deleteButton = document.createElement("button");
+		deleteButton.className = "nx_button nx_red";
+		deleteButton.textContent = "Bu tuşu sil";
+		deleteButton.addEventListener("click", function() {
+			for (var index = 0; index < controlsConfig.buttons.length; ++index) {
+				if (controlsConfig.buttons[index].id === controlEntry.id) {
+					controlsConfig.buttons.splice(index, 1);
+					break;
+				}
+			}
+			saveControlsConfig();
+			renderControls();
+			closeModal(editorModal);
+		});
+		sheetElement.appendChild(deleteButton);
+
+		var cancelButton = document.createElement("button");
+		cancelButton.className = "nx_button";
+		cancelButton.textContent = "Vazgeç";
+		cancelButton.addEventListener("click", function() {
+			closeModal(editorModal);
+		});
+		sheetElement.appendChild(cancelButton);
+
+		editorModal.classList.add("nx_visible");
+	};
+
+	var describeControl = function(controlEntry) {
+		if (controlEntry.type === "mouse") {
+			return controlEntry.button === 0 ? "Sol tık" : (controlEntry.button === 2 ? "Sağ tık" : "Orta tık");
+		}
+		if (controlEntry.type === "stick") {
+			return "Yön çubuğu (W A S D)";
+		}
+		return controlEntry.code;
+	};
+
+	var buildPresetButton = function(presetEntry, controlEntry, hintElement, labelInput) {
+		var presetButton = document.createElement("button");
+		presetButton.textContent = presetEntry.name;
+		presetButton.addEventListener("click", function() {
+			controlEntry.type = presetEntry.type;
+			if (presetEntry.type === "mouse") {
+				controlEntry.button = presetEntry.button;
+				delete controlEntry.code;
+			} else {
+				controlEntry.code = presetEntry.code;
+				controlEntry.key = presetEntry.key;
+				controlEntry.keyCode = presetEntry.keyCode;
+				delete controlEntry.button;
+			}
+			labelInput.value = presetEntry.label;
+			hintElement.textContent = "Şu an: " + describeControl(controlEntry);
+		});
+		return presetButton;
+	};
+
+	var addNewControl = function(presetEntry) {
+		var newControl = {
+			id: generateControlId(),
+			type: presetEntry.type,
+			label: presetEntry.label,
+			x: 50,
+			y: 50,
+			size: presetEntry.type === "stick" ? 130 : 62,
+			shape: "round",
+			lock: false
+		};
+		if (presetEntry.type === "mouse") {
+			newControl.button = presetEntry.button;
+		} else if (presetEntry.type === "key") {
+			newControl.code = presetEntry.code;
+			newControl.key = presetEntry.key;
+			newControl.keyCode = presetEntry.keyCode;
+		}
+		controlsConfig.buttons.push(newControl);
+		saveControlsConfig();
+		renderControls();
+	};
+
+	var openAddControlPicker = function() {
+		var sheetElement = editorModal.firstChild;
+		while (sheetElement.firstChild !== null) {
+			sheetElement.removeChild(sheetElement.firstChild);
+		}
+		var titleElement = document.createElement("h2");
+		titleElement.textContent = "Yeni tuş ekle";
+		sheetElement.appendChild(titleElement);
+
+		var hintElement = document.createElement("div");
+		hintElement.className = "nx_hint";
+		hintElement.textContent = "Tuş ekranın ortasına eklenir, sonra sürükleyerek istediğin yere taşıyabilirsin.";
+		sheetElement.appendChild(hintElement);
+
+		var presetGrid = document.createElement("div");
+		presetGrid.className = "nx_grid";
+		for (var presetIndex = 0; presetIndex < keyPresets.length; ++presetIndex) {
+			var presetEntry = keyPresets[presetIndex];
+			var presetButton = document.createElement("button");
+			presetButton.textContent = presetEntry.name;
+			presetButton.addEventListener("click", (function(capturedPreset) {
+				return function() {
+					addNewControl(capturedPreset);
+					closeModal(editorModal);
+				};
+			})(presetEntry));
+			presetGrid.appendChild(presetButton);
+		}
+		sheetElement.appendChild(presetGrid);
+
+		var emptyButton = document.createElement("button");
+		emptyButton.className = "nx_button";
+		emptyButton.textContent = "Boş tuş ekle (sonra ata)";
+		emptyButton.addEventListener("click", function() {
+			addNewControl({ type: "key", code: "KeyF", key: "f", keyCode: 70, label: "F" });
+			closeModal(editorModal);
+		});
+		sheetElement.appendChild(emptyButton);
+
+		var cancelButton = document.createElement("button");
+		cancelButton.className = "nx_button";
+		cancelButton.textContent = "Vazgeç";
+		cancelButton.addEventListener("click", function() {
+			closeModal(editorModal);
+		});
+		sheetElement.appendChild(cancelButton);
+
+		editorModal.classList.add("nx_visible");
+	};
+
+	var openSettings = function() {
+		var sheetElement = settingsModal.firstChild;
+		while (sheetElement.firstChild !== null) {
+			sheetElement.removeChild(sheetElement.firstChild);
+		}
+
+		var titleElement = document.createElement("h2");
+		titleElement.textContent = "Ayarlar";
+		sheetElement.appendChild(titleElement);
+
+		var controlsTitle = document.createElement("h3");
+		controlsTitle.textContent = "Ekran tuşları";
+		sheetElement.appendChild(controlsTitle);
+
+		var enabledInput = document.createElement("input");
+		enabledInput.type = "checkbox";
+		enabledInput.checked = controlsConfig.enabled;
+		enabledInput.addEventListener("change", function() {
+			controlsConfig.enabled = enabledInput.checked;
+			saveControlsConfig();
+			applyOverlayStyles();
+		});
+		sheetElement.appendChild(buildRow("Ekran tuşlarını göster", enabledInput));
+
+		var scaleInput = document.createElement("input");
+		scaleInput.type = "range";
+		scaleInput.min = "0.6";
+		scaleInput.max = "1.8";
+		scaleInput.step = "0.05";
+		scaleInput.value = "" + controlsConfig.scale;
+		scaleInput.addEventListener("input", function() {
+			controlsConfig.scale = parseFloat(scaleInput.value);
+			renderControls();
+		});
+		scaleInput.addEventListener("change", function() {
+			saveControlsConfig();
+		});
+		sheetElement.appendChild(buildRow("Tuş boyutu", scaleInput));
+
+		var opacityInput = document.createElement("input");
+		opacityInput.type = "range";
+		opacityInput.min = "0.15";
+		opacityInput.max = "1";
+		opacityInput.step = "0.05";
+		opacityInput.value = "" + controlsConfig.opacity;
+		opacityInput.addEventListener("input", function() {
+			controlsConfig.opacity = parseFloat(opacityInput.value);
+			applyOverlayStyles();
+		});
+		opacityInput.addEventListener("change", function() {
+			saveControlsConfig();
+		});
+		sheetElement.appendChild(buildRow("Saydamlık", opacityInput));
+
+		var vibrateInput = document.createElement("input");
+		vibrateInput.type = "checkbox";
+		vibrateInput.checked = controlsConfig.vibrate;
+		vibrateInput.addEventListener("change", function() {
+			controlsConfig.vibrate = vibrateInput.checked;
+			saveControlsConfig();
+		});
+		sheetElement.appendChild(buildRow("Dokunma titreşimi", vibrateInput));
+
+		var editButton = document.createElement("button");
+		editButton.className = "nx_button nx_green";
+		editButton.textContent = "Tuşları düzenle (taşı, sil, değiştir)";
+		editButton.addEventListener("click", function() {
+			closeModal(settingsModal);
+			setEditMode(true);
+		});
+		sheetElement.appendChild(editButton);
+
+		var addButton = document.createElement("button");
+		addButton.className = "nx_button";
+		addButton.textContent = "Yeni tuş ekle";
+		addButton.addEventListener("click", function() {
+			closeModal(settingsModal);
+			openAddControlPicker();
+		});
+		sheetElement.appendChild(addButton);
+
+		var resetButton = document.createElement("button");
+		resetButton.className = "nx_button nx_red";
+		resetButton.textContent = "Varsayılan düzene dön";
+		resetButton.addEventListener("click", function() {
+			var currentScale = controlsConfig.scale;
+			var currentOpacity = controlsConfig.opacity;
+			controlsConfig = defaultControls();
+			controlsConfig.scale = currentScale;
+			controlsConfig.opacity = currentOpacity;
+			saveControlsConfig();
+			renderControls();
+		});
+		sheetElement.appendChild(resetButton);
+
+		var screenTitle = document.createElement("h3");
+		screenTitle.textContent = "Ekran";
+		sheetElement.appendChild(screenTitle);
+
+		var fullscreenButton = document.createElement("button");
+		fullscreenButton.className = "nx_button";
+		fullscreenButton.textContent = document.fullscreenElement ? "Tam ekrandan çık" : "Tam ekrana geç";
+		fullscreenButton.addEventListener("click", function() {
+			if (document.fullscreenElement) {
+				try {
+					document.exitFullscreen();
+				} catch (exitError) {
+					controlsConfig = controlsConfig;
+				}
+				fullscreenButton.textContent = "Tam ekrana geç";
+			} else {
+				applyDisplayLocks(true, orientationLockRequested);
+				fullscreenButton.textContent = "Tam ekrandan çık";
+			}
+		});
+		sheetElement.appendChild(fullscreenButton);
+
+		var orientationButton = document.createElement("button");
+		orientationButton.className = "nx_button";
+		orientationButton.textContent = orientationLockRequested ? "Ekran kilidini aç" : "Yatay ekrana kilitle";
+		orientationButton.addEventListener("click", function() {
+			if (orientationLockRequested) {
+				orientationLockRequested = false;
+				try {
+					screen.orientation.unlock();
+				} catch (unlockError) {
+					orientationLockRequested = false;
+				}
+				orientationButton.textContent = "Yatay ekrana kilitle";
+			} else {
+				applyDisplayLocks(true, true);
+				orientationButton.textContent = "Ekran kilidini aç";
+			}
+		});
+		sheetElement.appendChild(orientationButton);
+
+		var reloadButton = document.createElement("button");
+		reloadButton.className = "nx_button";
+		reloadButton.textContent = "Oyunu yeniden başlat";
+		reloadButton.addEventListener("click", function() {
+			window.location.reload();
+		});
+		sheetElement.appendChild(reloadButton);
+
+		var closeButton = document.createElement("button");
+		closeButton.className = "nx_button";
+		closeButton.textContent = "Kapat";
+		closeButton.addEventListener("click", function() {
+			closeModal(settingsModal);
+		});
+		sheetElement.appendChild(closeButton);
+
+		settingsModal.classList.add("nx_visible");
+	};
 
 	var requestWakeLock = function() {
 		if (typeof navigator.wakeLock === "undefined" || navigator.wakeLock === null) {
@@ -545,6 +1667,17 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		return 0;
 	};
 
+	var shouldReportError = function() {
+		if (reportedErrorCount >= 3) {
+			return false;
+		}
+		if (getGameCanvas() !== null) {
+			return false;
+		}
+		++reportedErrorCount;
+		return true;
+	};
+
 	var showErrorBanner = function(messageText) {
 		if (errorElement === null) {
 			return;
@@ -553,97 +1686,18 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		errorElement.style.display = "block";
 	};
 
-	var buildOverlayElements = function() {
-		rotateElement = document.createElement("div");
-		rotateElement.id = "nx_rotate";
-		rotateElement.textContent = "Daha iyi oynamak icin cihazini yatay cevir";
-		document.body.appendChild(rotateElement);
-
-		errorElement = document.createElement("div");
-		errorElement.id = "nx_error";
-		errorTextElement = document.createElement("div");
-		errorElement.appendChild(errorTextElement);
-		var hideErrorButton = document.createElement("button");
-		hideErrorButton.textContent = "Kapat";
-		hideErrorButton.addEventListener("click", function() {
-			errorElement.style.display = "none";
-		});
-		var reloadErrorButton = document.createElement("button");
-		reloadErrorButton.textContent = "Yeniden baslat";
-		reloadErrorButton.addEventListener("click", function() {
-			window.location.reload();
-		});
-		errorElement.appendChild(hideErrorButton);
-		errorElement.appendChild(reloadErrorButton);
-		document.body.appendChild(errorElement);
-
-		hudElement = document.createElement("div");
-		hudElement.id = "nx_hud";
-
-		var fullscreenButton = document.createElement("button");
-		fullscreenButton.textContent = "\u26F6";
-		fullscreenButton.addEventListener("click", function(clickEvent) {
-			clickEvent.preventDefault();
-			clickEvent.stopPropagation();
-			if (document.fullscreenElement) {
-				try {
-					document.exitFullscreen();
-				} catch (exitError) {
-					document = document;
-				}
-			} else {
-				applyDisplayLocks(true, orientationLockRequested);
-			}
-			activateHud();
-		});
-
-		var rotateButton = document.createElement("button");
-		rotateButton.textContent = "\u21BB";
-		rotateButton.addEventListener("click", function(clickEvent) {
-			clickEvent.preventDefault();
-			clickEvent.stopPropagation();
-			if (orientationLockRequested) {
-				orientationLockRequested = false;
-				try {
-					screen.orientation.unlock();
-				} catch (unlockError) {
-					orientationLockRequested = false;
-				}
-			} else {
-				applyDisplayLocks(true, true);
-			}
-			activateHud();
-		});
-
-		var reloadButton = document.createElement("button");
-		reloadButton.textContent = "\u27F3";
-		reloadButton.addEventListener("click", function(clickEvent) {
-			clickEvent.preventDefault();
-			clickEvent.stopPropagation();
-			window.location.reload();
-		});
-
-		hudElement.appendChild(fullscreenButton);
-		hudElement.appendChild(rotateButton);
-		hudElement.appendChild(reloadButton);
-		hudElement.addEventListener("touchstart", function() {
-			activateHud();
-		}, { passive: true });
-		document.body.appendChild(hudElement);
-	};
-
-	var activateHud = function() {
-		if (hudElement === null) {
+	var activateGear = function() {
+		if (gearElement === null) {
 			return;
 		}
-		hudElement.classList.add("nx_hud_active");
-		if (hudFadeTimeout !== -1) {
-			window.clearTimeout(hudFadeTimeout);
+		gearElement.classList.add("nx_visible");
+		if (gearFadeTimeout !== -1) {
+			window.clearTimeout(gearFadeTimeout);
 		}
-		hudFadeTimeout = window.setTimeout(function() {
-			hudElement.classList.remove("nx_hud_active");
-			hudFadeTimeout = -1;
-		}, 3500);
+		gearFadeTimeout = window.setTimeout(function() {
+			gearElement.classList.remove("nx_visible");
+			gearFadeTimeout = -1;
+		}, 4000);
 	};
 
 	var updateRotateOverlay = function() {
@@ -657,10 +1711,112 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		}
 	};
 
+	var buildOverlayElements = function() {
+		if (overlayReady) {
+			return;
+		}
+		overlayReady = true;
+
+		controlsLayer = document.createElement("div");
+		controlsLayer.id = "nx_controls";
+		document.body.appendChild(controlsLayer);
+		controlsLayer.addEventListener("pointermove", handleEditPointerMove);
+		controlsLayer.addEventListener("pointerup", handleEditPointerUp);
+		controlsLayer.addEventListener("pointercancel", handleEditPointerUp);
+
+		editBarElement = document.createElement("div");
+		editBarElement.id = "nx_edit_bar";
+		var addControlButton = document.createElement("button");
+		addControlButton.textContent = "Yeni tuş";
+		addControlButton.addEventListener("click", function() {
+			openAddControlPicker();
+		});
+		var doneButton = document.createElement("button");
+		doneButton.className = "nx_primary";
+		doneButton.textContent = "Bitti";
+		doneButton.addEventListener("click", function() {
+			setEditMode(false);
+		});
+		var editHintButton = document.createElement("button");
+		editHintButton.textContent = "Sürükle taşı, dokun düzenle";
+		editHintButton.addEventListener("click", function() {
+			editHintButton.textContent = "Sürükle taşı, dokun düzenle";
+		});
+		editBarElement.appendChild(editHintButton);
+		editBarElement.appendChild(addControlButton);
+		editBarElement.appendChild(doneButton);
+		document.body.appendChild(editBarElement);
+
+		settingsModal = document.createElement("div");
+		settingsModal.className = "nx_modal";
+		var settingsSheet = document.createElement("div");
+		settingsSheet.className = "nx_sheet";
+		settingsModal.appendChild(settingsSheet);
+		document.body.appendChild(settingsModal);
+
+		editorModal = document.createElement("div");
+		editorModal.className = "nx_modal";
+		var editorSheet = document.createElement("div");
+		editorSheet.className = "nx_sheet";
+		editorModal.appendChild(editorSheet);
+		document.body.appendChild(editorModal);
+
+		gearElement = document.createElement("button");
+		gearElement.id = "nx_gear";
+		gearElement.textContent = "\u2699";
+		gearElement.addEventListener("click", function(clickEvent) {
+			clickEvent.preventDefault();
+			clickEvent.stopPropagation();
+			activateGear();
+			openSettings();
+		});
+		document.body.appendChild(gearElement);
+
+		rotateElement = document.createElement("div");
+		rotateElement.id = "nx_rotate";
+		rotateElement.textContent = "Daha iyi oynamak için cihazını yatay çevir";
+		document.body.appendChild(rotateElement);
+
+		errorElement = document.createElement("div");
+		errorElement.id = "nx_error";
+		errorTextElement = document.createElement("div");
+		errorElement.appendChild(errorTextElement);
+		var hideErrorButton = document.createElement("button");
+		hideErrorButton.textContent = "Kapat";
+		hideErrorButton.addEventListener("click", function() {
+			errorElement.style.display = "none";
+		});
+		var reloadErrorButton = document.createElement("button");
+		reloadErrorButton.textContent = "Yeniden başlat";
+		reloadErrorButton.addEventListener("click", function() {
+			window.location.reload();
+		});
+		errorElement.appendChild(hideErrorButton);
+		errorElement.appendChild(reloadErrorButton);
+		document.body.appendChild(errorElement);
+
+		renderControls();
+		activateGear();
+		updateRotateOverlay();
+	};
+
+	var waitForCanvas = function() {
+		var attemptCount = 0;
+		var pollHandle = window.setInterval(function() {
+			++attemptCount;
+			if (getGameCanvas() !== null) {
+				window.clearInterval(pollHandle);
+				buildOverlayElements();
+			} else if (attemptCount > 480) {
+				window.clearInterval(pollHandle);
+			}
+		}, 250);
+	};
+
 	var translateNativeDialog = function(dialogElement) {
 		var headingElement = dialogElement.querySelector("h3");
 		if (headingElement !== null) {
-			headingElement.textContent = "Mobil cihaz algilandi";
+			headingElement.textContent = "Mobil cihaz algılandı";
 		}
 		var paragraphElements = dialogElement.querySelectorAll("p");
 		for (var index = 0; index < paragraphElements.length; ++index) {
@@ -669,20 +1825,16 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 				continue;
 			}
 			if (index === 0) {
-				paragraphElement.textContent = "EaglercraftX WASM-GC cok fazla bellek kullanir, dusuk RAM sahibi telefonlarda kasabilir veya cokebilir.";
+				paragraphElement.textContent = "EaglercraftX WASM-GC çok fazla bellek kullanır, düşük RAM'li telefonlarda takılabilir veya çökebilir.";
 			} else {
-				paragraphElement.textContent = "Baslatmak icin asagidaki dugmeye dokun. Ses ve tam ekran bu dokunusla acilir.";
+				paragraphElement.textContent = "Başlatmak için aşağıdaki düğmeye dokun. Ses ve tam ekran bu dokunuşla açılır.";
 			}
 		}
 		var launchButton = dialogElement.querySelector("._eaglercraftX_mobile_launch_client");
 		if (launchButton !== null) {
-			launchButton.textContent = "BASLAT";
+			launchButton.textContent = "BAŞLAT";
 			launchButton.addEventListener("click", function() {
 				applyDisplayLocks(true, orientationLockRequested);
-				window.setTimeout(function() {
-					activateHud();
-					updateRotateOverlay();
-				}, 1200);
 			});
 		}
 	};
@@ -716,11 +1868,7 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		}
 		document.body.style.backgroundColor = "#000000";
 		watchNativeDialog();
-		window.setTimeout(function() {
-			buildOverlayElements();
-			activateHud();
-			updateRotateOverlay();
-		}, 400);
+		waitForCanvas();
 		window.setTimeout(function() {
 			window.main();
 		}, 30);
@@ -732,24 +1880,11 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		var coreCount = typeof navigator.hardwareConcurrency === "number" ? navigator.hardwareConcurrency : 0;
 		var lines = [];
 		lines.push("<b>WebGL:</b> " + (webglLevel === 2 ? "2.0 destekleniyor" : (webglLevel === 1 ? "sadece 1.0" : "desteklenmiyor")));
-		lines.push("<b>Bellek:</b> " + (deviceMemory > 0 ? deviceMemory + " GB (yaklasik)" : "bilinmiyor"));
-		lines.push("<b>Cekirdek:</b> " + (coreCount > 0 ? coreCount : "bilinmiyor"));
+		lines.push("<b>Bellek:</b> " + (deviceMemory > 0 ? deviceMemory + " GB (yaklaşık)" : "bilinmiyor"));
+		lines.push("<b>Çekirdek:</b> " + (coreCount > 0 ? coreCount : "bilinmiyor"));
 		lines.push("<b>Dokunmatik:</b> " + (navigator.maxTouchPoints > 0 ? navigator.maxTouchPoints + " nokta" : "yok"));
-		lines.push("<b>Istemci:</b> EaglercraftX u1-beta");
+		lines.push("<b>İstemci:</b> EaglercraftX u1-beta");
 		return { html: lines.join("<br>"), webglLevel: webglLevel, deviceMemory: deviceMemory };
-	};
-
-	var reportedErrorCount = 0;
-
-	var shouldReportError = function() {
-		if (reportedErrorCount >= 3) {
-			return false;
-		}
-		if (document.querySelector("._eaglercraftX_canvas_element") !== null) {
-			return false;
-		}
-		++reportedErrorCount;
-		return true;
 	};
 
 	window.addEventListener("error", function(errorEvent) {
@@ -773,7 +1908,7 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		} catch (reasonError) {
 			reasonText = "Bilinmeyen sebep";
 		}
-		showErrorBanner("Islenmeyen hata: " + reasonText);
+		showErrorBanner("İşlenmeyen hata: " + reasonText);
 	});
 
 	window.addEventListener("resize", function() {
@@ -809,6 +1944,8 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		doubleClickEvent.preventDefault();
 	});
 
+	loadControlsConfig();
+
 	window.addEventListener("load", function() {
 		launcherElement = document.getElementById("nx_launcher");
 		var playButton = document.getElementById("nx_play");
@@ -818,22 +1955,24 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 		var optionSingleThread = document.getElementById("nx_opt_single");
 		var optionLandscape = document.getElementById("nx_opt_landscape");
 		var optionFullscreen = document.getElementById("nx_opt_fullscreen");
+		var optionControls = document.getElementById("nx_opt_controls");
 		var pickButton = document.getElementById("nx_pick");
 		var fileInput = document.getElementById("nx_file");
 		var swapStatus = document.getElementById("nx_swap_status");
 
 		var deviceInfo = describeDevice();
 		specsElement.innerHTML = deviceInfo.html;
+		optionControls.checked = controlsConfig.enabled;
 
 		if (deviceInfo.webglLevel === 0) {
-			warningElement.textContent = "Bu tarayicida WebGL bulunamadi, oyun baslamayacak. Guncel Chrome veya Firefox dene.";
+			warningElement.textContent = "Bu tarayıcıda WebGL bulunamadı, oyun başlamayacak. Güncel Chrome veya Firefox dene.";
 			warningElement.style.display = "block";
 		} else if (deviceInfo.webglLevel === 1) {
 			optionWebGL1.checked = true;
-			warningElement.textContent = "Cihazin sadece WebGL 1.0 destekliyor, eski cihaz modu otomatik acildi. Performans dusuk olabilir.";
+			warningElement.textContent = "Cihazın sadece WebGL 1.0 destekliyor, eski cihaz modu otomatik açıldı. Performans düşük olabilir.";
 			warningElement.style.display = "block";
 		} else if (deviceInfo.deviceMemory > 0 && deviceInfo.deviceMemory < 4) {
-			warningElement.textContent = "Cihazinda 4 GB'dan az bellek gorunuyor. Oyun acilabilir ama uzak render mesafesini 4 chunk'ta tutman onerilir.";
+			warningElement.textContent = "Cihazında 4 GB'dan az bellek görünüyor. Oyun açılabilir ama render mesafesini 4 chunk'ta tutman önerilir.";
 			warningElement.style.display = "block";
 		}
 
@@ -844,7 +1983,7 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 			optionSingleThread.checked = true;
 		}
 		if (externalPayloadURL !== null && externalPayloadURL.length > 0) {
-			swapStatus.textContent = "Harici surum baglantisi kullanilacak";
+			swapStatus.textContent = "Harici sürüm bağlantısı kullanılacak";
 		}
 
 		pickButton.addEventListener("click", function() {
@@ -858,7 +1997,7 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 			var selectedFile = fileInput.files[0];
 			var objectURL = URL.createObjectURL(selectedFile);
 			window.eaglercraftXOpts.assetsURI = objectURL;
-			swapStatus.textContent = "Yuklendi: " + selectedFile.name + " (" + Math.round(selectedFile.size / 1048576) + " MB)";
+			swapStatus.textContent = "Yüklendi: " + selectedFile.name + " (" + Math.round(selectedFile.size / 1048576) + " MB)";
 		});
 
 		playButton.addEventListener("click", function() {
@@ -869,6 +2008,8 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 			if (optionSingleThread.checked) {
 				window.eaglercraftXOpts.singleThreadMode = true;
 			}
+			controlsConfig.enabled = optionControls.checked;
+			saveControlsConfig();
 			startGame(optionFullscreen.checked, optionLandscape.checked);
 		});
 	});
@@ -885,17 +2026,18 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 <div id="nx_warning"></div>
 <div id="nx_specs"></div>
 <div id="nx_options">
-<label><input type="checkbox" id="nx_opt_fullscreen" checked /> Tam ekran baslat</label>
+<label><input type="checkbox" id="nx_opt_fullscreen" checked /> Tam ekran başlat</label>
 <label><input type="checkbox" id="nx_opt_landscape" checked /> Yatay ekrana kilitle</label>
+<label><input type="checkbox" id="nx_opt_controls" checked /> Ekran tuşlarını göster</label>
 <label><input type="checkbox" id="nx_opt_webgl1" /> Eski cihaz modu (WebGL 1.0)</label>
-<label><input type="checkbox" id="nx_opt_single" /> Tek is parcacigi modu (dusuk RAM)</label>
+<label><input type="checkbox" id="nx_opt_single" /> Tek iş parçacığı modu (düşük RAM)</label>
 </div>
 <div id="nx_swap">
-<button id="nx_pick">Farkli surum yukle (.epw dosyasi)</button>
+<button id="nx_pick">Farklı sürüm yükle (.epw dosyası)</button>
 <input type="file" id="nx_file" accept=".epw,application/octet-stream" />
 <div id="nx_swap_status"></div>
 </div>
-<div id="nx_footer">Istemci surumu: u1-beta &middot; Minecraft 1.21.11<br />Ust ortadaki kucuk dugmelerden tam ekran ve ekran kilidi degistirilebilir.</div>
+<div id="nx_footer">İstemci sürümü: u1-beta &middot; Minecraft 1.21.11<br />Oyun içinde üstteki dişli düğmesinden tuşları ekleyebilir, taşıyabilir veya silebilirsin.</div>
 </div>
 </div>
 </body>

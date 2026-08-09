@@ -28,3 +28,16 @@ A different EPW build can also be loaded from local storage using the file picke
 - WebGL 1.0 mode and single thread mode selectable before launch
 - Floating control bar for fullscreen, orientation lock and reload
 - Portrait warning overlay and an early error banner
+
+## On screen controls
+
+The client ships with a customizable touch control layer. A gear button at the top of the screen opens the settings sheet.
+
+- Show, hide, resize and fade the whole control layer
+- Edit mode: drag any control to move it, tap it to open its editor
+- Assign a key from the preset list, capture a key from a physical keyboard, or bind a mouse button
+- Lock mode makes a control behave as a toggle instead of a hold button
+- Add unlimited new controls, delete any control, or restore the default layout
+- Analog stick control that maps to W A S D with multi touch support
+
+The layout is stored in `localStorage` so it survives reloads.
